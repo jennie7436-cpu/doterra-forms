@@ -527,7 +527,7 @@ const FORMS = [
 }
 ];
 /* 탭 순서 (대표님 지정) */
-const FORM_ORDER=['join','order','lrp','enroller','info','transfer','broker','place','quit'];
+const FORM_ORDER=['join','order','lrp','enroller','transfer','broker','place','info','quit'];
 FORMS.sort((a,b)=>FORM_ORDER.indexOf(a.id)-FORM_ORDER.indexOf(b.id));
 function fmtCard(s){ const d=digits(s); return d ? d.replace(/(\d{4})(?=\d)/g,'$1 ') : (s||''); }
 function conName(d){ return d.con_name || (d.req_type!=='후원인 변경' && d.ce_cur_name) || d.e_name || ''; }
