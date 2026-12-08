@@ -777,6 +777,8 @@ async function drawSignItem(ctx,it,d,form,sc,issues){
   const cx=it.x*sc, cy=it.y*sc, D_=it.d*sc;
   if(mode==='draw'){ const src=d._sigImg[it.sk]; if(!src){ issues.push({k:'sig:'+it.sk,lvl:'warn',msg:`${signer.l}: 직접 그리기를 골랐지만 아직 서명이 없어요.`}); return; } const im=await loadImg(src); const bw=D_*2.6, bh=D_*1.15; const k=Math.min(bw/im.width,bh/im.height); ctx.drawImage(im,cx-im.width*k/2,cy-im.height*k/2,im.width*k,im.height*k); return; }
   if(!name) return;
+  if(mode!=='seal'){ try{ // 싸인 글꼴은 글자별로 나눠 내려오므로, 이 이름의 글자가 도착한 뒤에 그린다
+      const got=await Promise.race([document.fonts.load('40px "Nanum Pen Script"',name), new Promise(r=>setTimeout(()=>r(null),4000))]); if(got) fonts.pen=got.length>0; }catch(e){ fonts.pen=false; } }
   if(mode==='seal') drawSeal(ctx,name,cx,cy,D_,name+it.sk); else drawSignature(ctx,name,cx,cy,D_*0.62,name+it.sk);
 }
 async function renderPage(form,page,d,canvas,issues){
